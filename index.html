@@ -5,31 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carta · Bar-Restaurante Tahití · Almendricos</title>
 <meta name="description" content="Carta del Bar-Restaurante Tahití de Almendricos (Lorca). Elige tus platos y añade notas a tu pedido.">
-<meta name="theme-color" content="#0b3527">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a3a2a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="cabecera">
-  <img class="cabecera-foto" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6-NWawKwAoKgMkLbQoKbciL-sIAlBTte_c5Vqvx-VIhOKLUdS9vDGzvhcl2IzGXqMuy58RriNttquW138gv64Yt0khAEyUdnh-7tcsGEDeN_cJxELeo-EuQjsd_D3kyFJjXQioKOzU6sw=s1200" alt="Fachada y terraza del Bar-Restaurante Tahití" width="1200" height="900">
+  <svg class="palms" viewBox="0 0 220 300" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+    <path d="M150 300 C146 220 148 150 162 84"/><path d="M162 84 C130 52 92 44 56 58"/>
+    <path d="M162 84 C146 44 116 22 78 18"/><path d="M162 84 C170 42 196 18 220 10"/>
+    <path d="M162 84 C192 58 214 56 220 58"/><path d="M162 84 C138 66 104 68 78 88"/>
+    <path d="M86 300 C84 244 88 196 100 152"/><path d="M100 152 C76 128 46 122 18 132"/>
+    <path d="M100 152 C90 120 66 102 36 98"/><path d="M100 152 C108 118 130 98 158 92"/>
+    <path d="M100 152 C124 132 148 130 168 140"/>
+  </svg>
   <div class="cabecera-panel">
-    <p class="cabecera-tipo">Bar-Restaurante</p>
-    <h1>Tahití</h1>
+    <p class="cabecera-lugar">Almendricos · Lorca</p>
+    <h1><span class="bar">BAR-RESTAURANTE</span>TAHITÍ</h1>
     <p class="cabecera-datos">
-      C. de la Paz 17, Almendricos (Lorca)<br>
-      6:00–00:00 · Martes cerrado<br>
-      <a href="tel:+34672715284">672 71 52 84</a> · Reservas <a href="tel:+34629312475">629 31 24 75</a>
+      <span><strong>C. de la Paz 17</strong>, 30893 Almendricos</span>
+      <span><strong>6:00–00:00</strong> · martes cerrado</span>
+      <span><a href="tel:+34672715284">672 71 52 84</a> · Reservas <a href="tel:+34629312475">629 31 24 75</a></span>
     </p>
+    <p class="intro">Añade los platos que queráis y poned una nota a cada uno si hace falta.</p>
   </div>
+  <img class="cabecera-foto" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6-NWawKwAoKgMkLbQoKbciL-sIAlBTte_c5Vqvx-VIhOKLUdS9vDGzvhcl2IzGXqMuy58RriNttquW138gv64Yt0khAEyUdnh-7tcsGEDeN_cJxELeo-EuQjsd_D3kyFJjXQioKOzU6sw=s1200" alt="Fachada y terraza del Bar-Restaurante Tahití" width="1200" height="900">
 </header>
 
-<div class="barra-superior">
-  <div class="herramientas">
+<div class="herramientas">
     <div class="buscador">
-      <input id="buscador" type="search" placeholder="Buscar un plato o ingrediente…" autocomplete="off" aria-label="Buscar en la carta">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="buscador" type="search" placeholder="Buscar plato…" autocomplete="off" enterkeyhint="search" aria-label="Buscar un plato o un ingrediente">
       <button type="button" id="btn-limpiar-busqueda" class="btn-limpiar" aria-label="Limpiar la búsqueda" hidden>×</button>
     </div>
     <div class="letra" role="group" aria-label="Tamaño de la letra">
@@ -37,28 +47,29 @@
       <button type="button" id="btn-letra-mas" aria-label="Letra más grande">A+</button>
     </div>
   </div>
-  <nav class="categorias" id="categorias" aria-label="Categorías de la carta"></nav>
-</div>
+<nav class="categorias-wrap" aria-label="Categorías de la carta"><div class="categorias" id="categorias"></div></nav>
 
 <main id="carta" class="carta">
-  <p class="intro">Añade los platos que queráis y poned una nota a cada uno si hace falta.</p>
-  <p class="aviso">Precios de la carta fotografiada: pueden haber cambiado, confírmalos con el camarero. Si tienes alguna alergia, pregúntale antes de pedir: los alérgenos aún no están confirmados plato a plato.</p>
   <div id="secciones"><p class="cargando">Cargando la carta…</p></div>
 
   <section class="local" aria-label="El local">
     <h2>El local</h2>
+    <div class="local-fotos">
     <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5OZyo8WhzLFAkR0sFHkFHeS3Fx1Ig5Q9eBXWqSF_AGqC5dqWDMM3PZcR3iYw9O14Np4_C2tJ7RSrmbN3_4NuVgW1DipYmr_sZycTA1kTI2iEVEQjTDmRHtRptuV43ZnfEULEK57sFV7QU=s1200" alt="Comedor del Tahití" loading="lazy" width="1200" height="900">
     <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb71rsu0PzJzvUQAhd7oHYj-zdc3FdKXN4tUx_t585nevjL9_rXiJXopPqlGeHG87Ywy2cKuljYBRM7OOQam415akVUSz5EJDJLCFh_zHjVPhuYCW3l2e1RCFfV3ehGDJS8PORXx8BfXxGgd=s1200" alt="Interior del Tahití con plantas y la barra al fondo" loading="lazy" width="1200" height="900">
+    </div>
   </section>
 </main>
 
 <footer class="pie">
-  <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4A7j9Rba0TAz0o1N7Jv8Ly3axWsYqjl6WaF7_9duAJ2FI4nJfSOqzGFsij1iethK0gN3EZEt1-6E18t_OxjuUUgMgbmUUArNcLu75GdvDvxLcYHYwLycJLAPvWahtrF7olFibiwInkLKSg=s1200" alt="Café con leche con corazones en la espuma" loading="lazy" width="1200" height="899">
-  <div class="pie-datos">
-    <p class="pie-nombre">Bar-Restaurante Tahití</p>
-    <p>C. de la Paz 17, 30893 Almendricos, Lorca (Murcia)<br>
-    6:00–00:00 · Martes cerrado<br>
-    <a href="tel:+34672715284">672 71 52 84</a> · Reservas <a href="tel:+34629312475">629 31 24 75</a></p>
+  <div class="pie-in">
+    <figure class="pie-foto"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4A7j9Rba0TAz0o1N7Jv8Ly3axWsYqjl6WaF7_9duAJ2FI4nJfSOqzGFsij1iethK0gN3EZEt1-6E18t_OxjuUUgMgbmUUArNcLu75GdvDvxLcYHYwLycJLAPvWahtrF7olFibiwInkLKSg=s1200" alt="Café con leche con corazones en la espuma" loading="lazy" width="1200" height="899"></figure>
+    <div>
+      <p><strong>Bar-Restaurante Tahití</strong> · C. de la Paz 17, 30893 Almendricos (Lorca) · 6:00–00:00, martes cerrado.</p>
+      <p><a href="tel:+34672715284">672 71 52 84</a> · Reservas <a href="tel:+34629312475">629 31 24 75</a></p>
+      <p>Precios tomados de la carta fotografiada del local; confírmalos en el restaurante, pueden haber cambiado.</p>
+      <p><strong>Alérgenos:</strong> los indicados en algunos platos son de prueba y cocina aún no los ha confirmado; preguntad al camarero antes de pedir.</p>
+    </div>
   </div>
 </footer>
 
@@ -69,25 +80,25 @@
 
 <section class="pantalla" id="pantalla-pedido" hidden aria-label="Tu pedido">
   <div class="pantalla-cabecera">
-    <h2>Tu pedido</h2>
+    <div><h2>Tu pedido</h2><p class="pantalla-sub">Revisa cantidades y notas.</p></div>
     <div class="pantalla-acciones">
       <button type="button" class="btn-cerrar" data-cerrar="pantalla-pedido" aria-label="Cerrar el pedido">Cerrar</button>
       <button type="button" id="btn-confirmar-arriba" class="btn-verde btn-confirmar-arriba">Confirmar</button>
     </div>
   </div>
   <div id="pedido-lista"></div>
-  <button type="button" id="btn-seguir" class="btn-texto">Seguir eligiendo</button>
+  <button type="button" id="btn-seguir" class="btn-texto">Seguir mirando la carta</button>
   <div class="confirmar-fijo">
     <button type="button" id="btn-confirmar" class="btn-verde btn-grande">Confirmar con el camarero</button>
   </div>
 </section>
 
 <section class="pantalla pantalla-camarero" id="pantalla-camarero" hidden aria-label="Pedido para el camarero">
-  <p class="camarero-titulo">Pedido</p>
+  <p class="camarero-titulo">Pedido para cocina</p>
   <div id="camarero-lista"></div>
   <div class="camarero-acciones">
-    <button type="button" id="btn-editar" class="btn-verde btn-grande">Volver a editar</button>
-    <button type="button" id="btn-nuevo" class="btn-texto">Nuevo pedido</button>
+    <button type="button" id="btn-editar" class="btn-texto">Volver a editar</button>
+    <button type="button" id="btn-nuevo" class="btn-verde btn-grande">Nuevo pedido</button>
   </div>
 </section>
 

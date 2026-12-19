@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta · Bar-Restaurante Tahití · Almendricos</title>
+<meta name="description" content="Carta del Bar-Restaurante Tahití de Almendricos (Lorca). Elige tus platos, añade notas y enséñale el pedido al camarero.">
+<meta name="theme-color" content="#0b3527">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <img class="cabecera-foto" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6-NWawKwAoKgMkLbQoKbciL-sIAlBTte_c5Vqvx-VIhOKLUdS9vDGzvhcl2IzGXqMuy58RriNttquW138gv64Yt0khAEyUdnh-7tcsGEDeN_cJxELeo-EuQjsd_D3kyFJjXQioKOzU6sw=s1200" alt="Fachada y terraza del Bar-Restaurante Tahití" width="1200" height="900">
+  <div class="cabecera-panel">
+    <p class="cabecera-tipo">Bar-Restaurante</p>
+    <h1>Tahití</h1>
+    <p class="cabecera-datos">
+      C. de la Paz 17, Almendricos (Lorca)<br>
+      6:00–00:00 · Martes cerrado<br>
+      <a href="tel:+34672715284">672 71 52 84</a> · Reservas <a href="tel:+34629312475">629 31 24 75</a>
+    </p>
+  </div>
+</header>
+
+<nav class="categorias" id="categorias" aria-label="Categorías de la carta"></nav>
+
+<main id="carta" class="carta">
+  <p class="aviso">Precios de la carta fotografiada: pueden haber cambiado, confírmalos con el camarero. Si tienes alguna alergia, pregúntale antes de pedir: los alérgenos aún no están confirmados plato a plato.</p>
+  <div id="secciones"><p class="cargando">Cargando la carta…</p></div>
+
+  <section class="local" aria-label="El local">
+    <h2>El local</h2>
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5OZyo8WhzLFAkR0sFHkFHeS3Fx1Ig5Q9eBXWqSF_AGqC5dqWDMM3PZcR3iYw9O14Np4_C2tJ7RSrmbN3_4NuVgW1DipYmr_sZycTA1kTI2iEVEQjTDmRHtRptuV43ZnfEULEK57sFV7QU=s1200" alt="Comedor del Tahití" loading="lazy" width="1200" height="900">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb71rsu0PzJzvUQAhd7oHYj-zdc3FdKXN4tUx_t585nevjL9_rXiJXopPqlGeHG87Ywy2cKuljYBRM7OOQam415akVUSz5EJDJLCFh_zHjVPhuYCW3l2e1RCFfV3ehGDJS8PORXx8BfXxGgd=s1200" alt="Interior del Tahití con plantas y la barra al fondo" loading="lazy" width="1200" height="900">
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4A7j9Rba0TAz0o1N7Jv8Ly3axWsYqjl6WaF7_9duAJ2FI4nJfSOqzGFsij1iethK0gN3EZEt1-6E18t_OxjuUUgMgbmUUArNcLu75GdvDvxLcYHYwLycJLAPvWahtrF7olFibiwInkLKSg=s1200" alt="Café con leche con corazones en la espuma" loading="lazy" width="1200" height="899">
+  <div class="pie-datos">
+    <p class="pie-nombre">Bar-Restaurante Tahití</p>
+    <p>C. de la Paz 17, 30893 Almendricos, Lorca (Murcia)<br>
+    6:00–00:00 · Martes cerrado<br>
+    <a href="tel:+34672715284">672 71 52 84</a> · Reservas <a href="tel:+34629312475">629 31 24 75</a></p>
+  </div>
+</footer>
+
+<div class="barra-pedido" id="barra-pedido" hidden>
+  <span id="barra-resumen" role="status"></span>
+  <button type="button" id="btn-ver-pedido" class="btn-dorado">Ver pedido</button>
+</div>
+
+<section class="pantalla" id="pantalla-pedido" hidden aria-label="Tu pedido">
+  <div class="pantalla-cabecera">
+    <h2>Tu pedido</h2>
+    <button type="button" class="btn-cerrar" data-cerrar="pantalla-pedido" aria-label="Cerrar el pedido">Cerrar</button>
+  </div>
+  <div id="pedido-lista"></div>
+  <label class="mesa">Número de mesa <span>(opcional)</span>
+    <input id="mesa" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 7">
+  </label>
+  <button type="button" id="btn-confirmar" class="btn-verde btn-grande">Confirmar con el camarero</button>
+  <button type="button" id="btn-seguir" class="btn-texto">Seguir eligiendo</button>
+</section>
+
+<section class="pantalla pantalla-camarero" id="pantalla-camarero" hidden aria-label="Pedido para el camarero">
+  <p class="camarero-titulo">Pedido</p>
+  <p class="camarero-mesa" id="camarero-mesa"></p>
+  <div id="camarero-lista"></div>
+  <div class="camarero-acciones">
+    <button type="button" id="btn-editar" class="btn-verde btn-grande">Volver a editar</button>
+    <button type="button" id="btn-nuevo" class="btn-texto">Nuevo pedido</button>
+  </div>
+</section>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto del plato">
+  <figure>
+    <img id="visor-foto" alt="">
+    <figcaption id="visor-nombre"></figcaption>
+  </figure>
+  <button type="button" id="visor-cerrar" class="btn-dorado btn-grande">Cerrar</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -8,6 +8,17 @@ Carta móvil del Bar-Restaurante Tahití (Almendricos, Lorca): platos por catego
 - `data/cambios.md` registra cada cambio: fecha, quién lo pidió y el mensaje original.
 - La web lee `data/platos.json` al abrirse. Actualizar la carta = actualizar ese archivo y publicar; no se toca el diseño.
 
+## Probar en local
+Sin build: `index.html` + `styles.css` + `app.js` leen `data/platos.json` con fetch, así que hay que servir la carpeta por HTTP (abrir el archivo suelto no carga los platos):
+
+```sh
+cd ~/workspace/tahiti-carta/repo
+python3 -m http.server 8000
+# abrir http://localhost:8000
+```
+
+Antes de publicar, `python3 validar.py` comprueba la base de datos.
+
 ## Flujo de cambios
 1. El bar manda el cambio por mensaje a Antonio.
 2. Antonio lo reenvía a su IA (Muse).

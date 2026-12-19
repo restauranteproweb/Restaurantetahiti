@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carta · Bar-Restaurante Tahití · Almendricos</title>
-<meta name="description" content="Carta del Bar-Restaurante Tahití de Almendricos (Lorca). Elige tus platos, añade notas y enséñale el pedido al camarero.">
+<meta name="description" content="Carta del Bar-Restaurante Tahití de Almendricos (Lorca). Elige tus platos y añade notas a tu pedido.">
 <meta name="theme-color" content="#0b3527">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +26,22 @@
   </div>
 </header>
 
-<nav class="categorias" id="categorias" aria-label="Categorías de la carta"></nav>
+<div class="barra-superior">
+  <div class="herramientas">
+    <div class="buscador">
+      <input id="buscador" type="search" placeholder="Buscar un plato o ingrediente…" autocomplete="off" aria-label="Buscar en la carta">
+      <button type="button" id="btn-limpiar-busqueda" class="btn-limpiar" aria-label="Limpiar la búsqueda" hidden>×</button>
+    </div>
+    <div class="letra" role="group" aria-label="Tamaño de la letra">
+      <button type="button" id="btn-letra-menos" aria-label="Letra más pequeña">A−</button>
+      <button type="button" id="btn-letra-mas" aria-label="Letra más grande">A+</button>
+    </div>
+  </div>
+  <nav class="categorias" id="categorias" aria-label="Categorías de la carta"></nav>
+</div>
 
 <main id="carta" class="carta">
+  <p class="intro">Añade los platos que queráis y poned una nota a cada uno si hace falta.</p>
   <p class="aviso">Precios de la carta fotografiada: pueden haber cambiado, confírmalos con el camarero. Si tienes alguna alergia, pregúntale antes de pedir: los alérgenos aún no están confirmados plato a plato.</p>
   <div id="secciones"><p class="cargando">Cargando la carta…</p></div>
 
@@ -57,19 +70,20 @@
 <section class="pantalla" id="pantalla-pedido" hidden aria-label="Tu pedido">
   <div class="pantalla-cabecera">
     <h2>Tu pedido</h2>
-    <button type="button" class="btn-cerrar" data-cerrar="pantalla-pedido" aria-label="Cerrar el pedido">Cerrar</button>
+    <div class="pantalla-acciones">
+      <button type="button" class="btn-cerrar" data-cerrar="pantalla-pedido" aria-label="Cerrar el pedido">Cerrar</button>
+      <button type="button" id="btn-confirmar-arriba" class="btn-verde btn-confirmar-arriba">Confirmar</button>
+    </div>
   </div>
   <div id="pedido-lista"></div>
-  <label class="mesa">Número de mesa <span>(opcional)</span>
-    <input id="mesa" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 7">
-  </label>
-  <button type="button" id="btn-confirmar" class="btn-verde btn-grande">Confirmar con el camarero</button>
   <button type="button" id="btn-seguir" class="btn-texto">Seguir eligiendo</button>
+  <div class="confirmar-fijo">
+    <button type="button" id="btn-confirmar" class="btn-verde btn-grande">Confirmar con el camarero</button>
+  </div>
 </section>
 
 <section class="pantalla pantalla-camarero" id="pantalla-camarero" hidden aria-label="Pedido para el camarero">
   <p class="camarero-titulo">Pedido</p>
-  <p class="camarero-mesa" id="camarero-mesa"></p>
   <div id="camarero-lista"></div>
   <div class="camarero-acciones">
     <button type="button" id="btn-editar" class="btn-verde btn-grande">Volver a editar</button>

@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Archivo",system-ui,sans-serif;color:var(--tinta);background:var(--blanco);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;color:var(--tinta);background:var(--blanco);font-size:1rem;line-height:1.45;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease}
@@ -21,17 +21,29 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .cabecera-datos{margin:0;font-size:.98rem;line-height:1.55}
 .cabecera-datos a{color:var(--dorado-claro);font-weight:600;text-decoration:none}
 
-/* Categorías fijas */
-.categorias{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--verde);padding:0 12px;box-shadow:0 2px 10px rgba(8,42,32,.25)}
+/* Buscador, letra y categorías fijos arriba */
+.barra-superior{position:sticky;top:0;z-index:20;background:var(--verde);box-shadow:0 2px 10px rgba(8,42,32,.25)}
+.herramientas{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:10px 16px 2px}
+.buscador{position:relative;flex:1}
+.buscador input{width:100%;min-height:44px;border:0;border-radius:999px;padding:10px 42px 10px 16px;font:inherit;font-size:.95rem;background:#fff;color:var(--tinta)}
+.buscador input::placeholder{color:#9aa79e}
+.btn-limpiar{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--suave);font-size:1.3rem;line-height:1}
+.btn-limpiar[hidden]{display:none}
+.letra{display:flex;gap:6px}
+.letra button{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:none;color:#fff;font-weight:700}
+.letra button:disabled{opacity:.35;cursor:not-allowed}
+.categorias{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 12px;max-width:760px;margin:0 auto}
 .categorias::-webkit-scrollbar{display:none}
 .categorias a{flex:0 0 auto;color:#e9f2ec;text-decoration:none;font-weight:600;font-size:.95rem;padding:13px 12px 11px;border-bottom:3px solid transparent}
 .categorias a.activa{color:#fff;border-bottom-color:var(--dorado-claro)}
 
 /* Carta */
 .carta{max-width:760px;margin:0 auto;padding:0 20px 110px}
-.aviso{font-size:.86rem;color:var(--suave);border-left:3px solid var(--dorado);padding:2px 0 2px 12px;margin:20px 0 6px}
+.intro{font-size:1rem;color:var(--suave);margin:20px 0 0}
+.aviso{font-size:.86rem;color:var(--suave);border-left:3px solid var(--dorado);padding:2px 0 2px 12px;margin:14px 0 6px}
 .cargando{color:var(--suave);padding:32px 0}
-.seccion{scroll-margin-top:64px;padding-top:30px}
+.seccion{scroll-margin-top:118px;padding-top:30px}
+.sin-resultados{color:var(--suave);padding:32px 0;font-size:1.02rem}
 .seccion h2,.local h2{font-family:"Fraunces",Georgia,serif;font-size:1.9rem;font-weight:700;color:var(--verde);margin:0 0 4px}
 .seccion-nota{color:var(--suave);margin:0 0 8px;font-size:.92rem}
 .plato{padding:16px 0;border-bottom:1px solid var(--linea)}
@@ -42,8 +54,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .plato-precio small{font-weight:500;color:var(--suave);font-size:.8rem}
 .plato-ingredientes{margin:3px 0 0;color:var(--suave);font-size:.94rem;max-width:34em}
 .plato-acompanamiento{margin:2px 0 0;color:var(--suave);font-size:.9rem;font-style:italic}
-.alergenos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
-.alergenos li{font-size:.78rem;font-weight:600;color:var(--verde);border:1px solid #b9cdbf;border-radius:999px;padding:2px 9px}
+.alergenos{margin:6px 0 0;font-size:.82rem;font-weight:600;color:var(--verde)}
 .agotado{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a3b2a;border:1px solid #d8a08f;border-radius:999px;padding:2px 9px;margin-top:8px}
 .plato-controles{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .btn-anadir{background:var(--verde);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;min-height:44px}
@@ -52,7 +63,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .cantidad button{width:44px;height:44px;border:0;background:transparent;font-size:1.3rem;font-weight:700;color:var(--verde);line-height:1}
 .cantidad output{min-width:26px;text-align:center;font-weight:700;font-size:1.05rem}
 .btn-ver-imagen,.btn-nota{background:none;border:1px solid #c9bfa4;color:#6d5a25;border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:600;min-height:40px}
-.nota{width:100%;margin-top:10px;padding:11px 13px;border:1px solid var(--linea);border-radius:10px;font:inherit;font-size:.95rem;background:#fff}
+.nota-linea{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nota-texto{font-weight:600;color:var(--verde);background:#eef4ee;border-radius:8px;padding:6px 10px}
+.btn-nota-borrar{background:none;border:0;color:#8a3b2a;font-weight:600;text-decoration:underline;padding:8px 4px;min-height:40px}
+.nota-editor{display:flex;gap:8px;align-items:center;margin-top:10px}
+.nota{flex:1;min-width:0;padding:11px 13px;border:1px solid var(--linea);border-radius:10px;font:inherit;font-size:.95rem;background:#fff}
 .nota::placeholder{color:#9aa79e}
 
 /* Local y pie */
@@ -75,28 +90,27 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .btn-texto{background:none;border:0;color:var(--verde);font-weight:600;text-decoration:underline;padding:14px;width:100%}
 
 /* Pantallas de pedido y camarero */
-.pantalla{position:fixed;inset:0;z-index:40;background:var(--blanco);overflow-y:auto;padding:20px 20px calc(28px + env(safe-area-inset-bottom))}
+.pantalla{position:fixed;inset:0;z-index:40;background:var(--blanco);overflow-y:auto;padding:0 20px calc(12px + env(safe-area-inset-bottom))}
 .pantalla[hidden]{display:none}
 .pantalla>*{max-width:720px;margin-left:auto;margin-right:auto}
-.pantalla-cabecera{display:flex;align-items:center;justify-content:space-between}
+.pantalla-cabecera{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blanco);padding:16px 0 10px}
+.pantalla-acciones{display:flex;align-items:center;gap:8px}
+.btn-confirmar-arriba{padding:9px 18px;min-height:44px}
+.btn-confirmar-arriba:disabled{background:#a9b8ae;cursor:not-allowed}
+.confirmar-fijo{position:sticky;bottom:0;z-index:5;background:var(--blanco);padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(29,38,33,.10)}
 .pantalla-cabecera h2{font-family:"Fraunces",Georgia,serif;font-size:2rem;color:var(--verde);margin:0}
 .btn-cerrar{background:none;border:1px solid #c9bfa4;border-radius:999px;padding:9px 18px;font-weight:600;min-height:44px}
 .pedido-vacio{color:var(--suave);padding:28px 0;font-size:1.05rem}
 .pedido-linea{padding:16px 0;border-bottom:1px solid var(--linea)}
 .pedido-linea .plato-cabecera{margin-bottom:10px}
 .btn-quitar{background:none;border:0;color:#8a3b2a;font-weight:600;text-decoration:underline;padding:10px 4px;min-height:44px}
-.mesa{display:block;font-weight:700;margin:24px auto 16px}
-.mesa span{font-weight:400;color:var(--suave)}
-.mesa input{display:block;width:100%;margin-top:8px;padding:13px;border:1px solid var(--linea);border-radius:10px;font:inherit;font-size:1.1rem;background:#fff}
 #btn-confirmar:disabled{background:#a9b8ae;cursor:not-allowed}
 
 .pantalla-camarero{background:var(--verde);color:#fff}
-.camarero-titulo{font-family:"Fraunces",Georgia,serif;font-size:2.2rem;font-weight:700;margin:6px auto 0}
-.camarero-mesa{font-size:1.4rem;font-weight:700;color:var(--dorado-claro);margin:4px auto 18px;min-height:1.2em}
+.camarero-titulo{font-family:"Fraunces",Georgia,serif;font-size:2.2rem;font-weight:700;margin:22px auto 10px}
 .camarero-linea{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.camarero-grupo{display:block;text-align:left;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dorado-claro);margin-bottom:3px}
 .camarero-linea .plato-cabecera{font-size:1.35rem}
-.camarero-linea .plato-precio{color:var(--dorado-claro)}
-.camarero-linea .plato-puntos{border-bottom-color:rgba(217,180,91,.5)}
 .camarero-nota{margin:6px 0 0;font-size:1.2rem;font-weight:700;color:#ffe9a8}
 .camarero-acciones{margin-top:28px;display:grid;gap:6px}
 .pantalla-camarero .btn-verde{background:var(--dorado)}

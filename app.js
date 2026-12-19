@@ -71,6 +71,33 @@ function parseDisponible(s) {
   return true; // sí / si / true / 1 / vacío
 }
 
+
+/* Alérgenos oficiales: color característico y símbolo de cada pictograma */
+const ALERGENOS = {
+  gluten:            { nombre: "Gluten",            color: "#c98a2d", icono: "M12 21v-9M12 12c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c3 0 5-2 5-5-3 0-5 2-5 5Zm0-4c-2.5 0-4-1.8-4-4.5C10.5 3.5 12 5.3 12 8Zm0 0c2.5 0 4-1.8 4-4.5C13.5 3.5 12 5.3 12 8Z" },
+  crustaceos:        { nombre: "Crustáceos",        color: "#e4572e", icono: "M6 18c-2-1-3-3-2.5-5C4.5 9 8 6 12 6c4.5 0 8 3 8 7 0 1-.3 2-1 3M6 18c2 1.5 5 2 8 1M9 9c-1 2-1 4 0 6M13 8c-1 2.5-1 5 0 7M17 15l3 4M14 17l1 4" },
+  huevo:             { nombre: "Huevo",             color: "#d9a441", icono: "M12 3c3.5 0 6.5 6 6.5 10.5a6.5 6.5 0 1 1-13 0C5.5 9 8.5 3 12 3Z" },
+  pescado:           { nombre: "Pescado",           color: "#2e86ab", icono: "M3 12c3-4 7-6 10-6 4 0 7 3 8 6-1 3-4 6-8 6-3 0-7-2-10-6Zm14-1h.01M3 12l-1-4m1 4-1 4" },
+  cacahuetes:        { nombre: "Cacahuetes",        color: "#b5651d", icono: "M9 4a4.5 4.5 0 0 1 4 6.5A4.5 4.5 0 1 1 6.5 17 4.5 4.5 0 0 1 5 10 4.5 4.5 0 0 1 9 4Zm1 5h.01M8 14h.01M12 8h.01" },
+  soja:              { nombre: "Soja",              color: "#6a994e", icono: "M5 19C5 10 11 4 20 4c0 9-6 15-15 15Zm0 0c3-5 7-9 12-12M9 15h.01M12 12h.01M15 9h.01" },
+  leche:             { nombre: "Leche",             color: "#5b8db8", icono: "M10 3h4M10 3v3l-1.5 3v11a1.5 1.5 0 0 0 1.5 1.5h4A1.5 1.5 0 0 0 15.5 20V9L14 6V3M8.5 14h7" },
+  frutosdecascara:   { nombre: "Frutos de cáscara", color: "#8d5524", icono: "M12 8c4 0 7 3 7 7 0 4-3 6-7 6s-7-2-7-6c0-4 3-7 7-7Zm0 0c0-2 1-3.5 3-4.5M8 12c1 3 2.5 5 4 6 1.5-1 3-3 4-6" },
+  apio:              { nombre: "Apio",              color: "#57a773", icono: "M8 21c-1-6 0-11 2-15M13 21c0-6 1-11 3-15M18 21c1-5 1-9 0-13M10 6C8 4 6 4 4.5 5 6 7 8 7.5 10 6Zm6 0c2-2 4-2 5.5-1C20 7 18 7.5 16 6Z" },
+  mostaza:           { nombre: "Mostaza",           color: "#c9a227", icono: "M9 8h6l1 12a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 20L9 8Zm0 0V5h6v3M12 5V3M10.5 14.5c1-1.5 2-1.5 3 0" },
+  sesamo:            { nombre: "Sésamo",            color: "#b08954", icono: "M8 7c1.5 0 2.5 1.5 2.5 3S9.5 13 8 13 5.5 11.5 5.5 10 6.5 7 8 7Zm8 0c1.5 0 2.5 1.5 2.5 3S17.5 13 16 13s-2.5-1.5-2.5-3S14.5 7 16 7ZM12 14c1.5 0 2.5 1.5 2.5 3S13.5 20 12 20s-2.5-1.5-2.5-3 1-3 2.5-3Z" },
+  sulfitos:          { nombre: "Sulfitos",          color: "#7d5ba6", icono: "M10 3h4M11 3v5l-4.5 9A2.5 2.5 0 0 0 8.7 21h6.6a2.5 2.5 0 0 0 2.2-4L13 8V3M8 15h8M11 18h.01M14 12h.01" },
+  altramuces:        { nombre: "Altramuces",        color: "#d96c8a", icono: "M12 21v-8M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Zm0-5c-2 0-3.5-1.8-3.5-4.5C10.5 3.5 12 5.3 12 8Zm0 0c2 0 3.5-1.8 3.5-4.5C13.5 3.5 12 5.3 12 8Z" },
+  moluscos:          { nombre: "Moluscos",          color: "#4a6fa5", icono: "M12 20 4 10a9 9 0 0 1 16 0L12 20Zm0 0V8M7.5 6.5 10 18M16.5 6.5 14 18" }
+};
+const claveAlergeno = (s) => normalizar(s).replace(/[^a-z0-9]/g, "");
+function alergenoHTML(a) {
+  const m = ALERGENOS[claveAlergeno(a)];
+  const nombre = m ? m.nombre : String(a);
+  const color = m ? m.color : "#888888";
+  const icono = m ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${m.icono}"/></svg>` : "";
+  return `<span class="alergeno" style="--al:${color}"><span class="alergeno-icono">${icono}</span>${escapar(nombre)}</span>`;
+}
+
 function parseAlergenos(s) {
   const t = String(s ?? "").trim();
   if (!t) return null;
@@ -109,11 +136,14 @@ function platosDesdeCSV(texto) {
     ingredientes: col("ingredientes"),
     acompanamiento: col("acompanamiento"),
     foto: col("fotoenlace", "foto", "fotourl"),
-    alergenos: col("alergenos"),
+    alergenos: col("alergenos", "alergenosautomatico"),
     alergenosEstado: col("estadoalergenos", "alergenosestado"),
     disponible: col("disponible"),
     orden: col("orden")
   };
+  const casillas = Object.keys(ALERGENOS)
+    .map((k) => ({ clave: k, i: cabecera.indexOf(k) }))
+    .filter((c) => c.i >= 0);
   if (idx.nombre < 0 || idx.precio < 0) throw new Error("cabecera no reconocida");
   const valor = (fila, i) => (i >= 0 ? String(fila[i] ?? "").trim() : "");
   const lista = [];
@@ -124,6 +154,9 @@ function platosDesdeCSV(texto) {
     const id = (/^[a-z0-9][a-z0-9-]*$/i.test(idCrudo) ? idCrudo.toLowerCase() : "") ||
       normalizar(nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const foto = convertirFoto(valor(fila, idx.foto));
+    const marcados = casillas
+      .filter((c) => ["true", "verdadero", "si", "1", "x", "✓"].includes(normalizar(valor(fila, c.i)).trim()))
+      .map((c) => ALERGENOS[c.clave].nombre.toLowerCase());
     const orden = parseFloat(valor(fila, idx.orden).replace(",", "."));
     lista.push({
       id,
@@ -134,7 +167,9 @@ function platosDesdeCSV(texto) {
       ingredientes: textoONulo(valor(fila, idx.ingredientes)),
       acompanamiento: textoONulo(valor(fila, idx.acompanamiento)),
       foto: foto ? { url: foto } : null,
-      alergenos: parseAlergenos(valor(fila, idx.alergenos)),
+      alergenos: casillas.length
+        ? (marcados.length ? marcados : null)
+        : parseAlergenos(valor(fila, idx.alergenos)),
       alergenos_estado: textoONulo(valor(fila, idx.alergenosEstado)),
       disponible: parseDisponible(valor(fila, idx.disponible)),
       orden: Number.isFinite(orden) ? orden : lista.length + 1
@@ -235,7 +270,7 @@ function notaHTML(p) {
 function platoHTML(p) {
   const foto = fotoDe(p);
   const alergenos = Array.isArray(p.alergenos) && p.alergenos.length
-    ? `<p class="alergenos">${p.alergenos_estado === "de_prueba_sin_confirmar_por_cocina" ? "Alérgenos (de prueba)" : "Alérgenos"}: ${p.alergenos.map((a) => escapar(a)).join(", ")}</p>`
+    ? `<p class="alergenos"><span class="alergenos-titulo">Alérgenos:</span> ${p.alergenos.map(alergenoHTML).join("")}</p>`
     : "";
   return `<article class="plato" data-plato="${escapar(p.id)}">
     <div class="plato-cabecera">

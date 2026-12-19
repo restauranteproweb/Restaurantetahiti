@@ -467,14 +467,6 @@ $("#btn-editar").addEventListener("click", () => {
   pintarPedido();
   $("#pantalla-pedido").hidden = false;
 });
-$("#btn-nuevo").addEventListener("click", () => {
-  pedido.clear();
-  notasAbiertas.clear();
-  try { localStorage.removeItem(CLAVE); } catch (e) { /* sin almacenamiento */ }
-  $("#pantalla-camarero").hidden = true;
-  refrescar();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
 $("#visor-cerrar").addEventListener("click", () => { $("#visor").hidden = true; });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") $("#visor").hidden = true;

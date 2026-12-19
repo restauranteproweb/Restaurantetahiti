@@ -163,7 +163,7 @@ button:active{transform:scale(.96)}
   border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
   font-weight:700;font-size:1.02rem;margin-top:12px}
 
-/* ---------- Pantallas de pedido y cocina ---------- */
+/* ---------- Pantallas de pedido y camarero ---------- */
 .pantalla{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;
   overscroll-behavior:contain;padding:22px 20px calc(40px + env(safe-area-inset-bottom,0px))}
 .pantalla>*{max-width:760px;margin-left:auto;margin-right:auto}
@@ -235,8 +235,8 @@ button:active{transform:scale(.96)}
   .cabecera-panel{padding:52px 28px 44px;max-width:640px;margin:0;justify-self:end;align-self:center}
   .local-fotos{gap:16px}
   .pie-in{grid-template-columns:168px 1fr;gap:26px}
-  .camarero-acciones{flex-direction:row}
-  .camarero-acciones .btn-verde{flex:1}
+  .camarero-acciones{flex-direction:row;flex-wrap:wrap}
+  .camarero-acciones   .camarero-acciones .btn-verde{flex:1}
   .camarero-acciones .btn-texto{flex:0 0 auto;padding-left:30px;padding-right:30px}
 }
 @media (prefers-reduced-motion:reduce){

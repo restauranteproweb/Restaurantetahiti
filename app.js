@@ -19,7 +19,11 @@ const escapar = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
 const precio = (p) =>
   p.precio_eur.toLocaleString("es-ES", { style: "currency", currency: "EUR" }) +
   (p.unidad === "unidad" ? ' <small>/ unidad</small>' : "");
-const fotoDe = (p) => (p.foto && (p.foto.archivo || p.foto.url)) || null;
+const fotoDe = (p) => {
+  const f = (p.foto && (p.foto.archivo || p.foto.url)) || null;
+  // Solo https o ruta relativa del propio sitio: nada de javascript:, data: ni http
+  return f && (/^https:\/\//i.test(f) || /^[\w./-]+$/.test(f)) ? f : null;
+};
 const normalizar = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 /* ---------- Fuente de datos: hoja de Google, con platos.json de respaldo ---------- */
@@ -81,7 +85,8 @@ function convertirFoto(url) {
   if (!t) return null;
   const m = t.match(/drive\.google\.com\/file\/d\/([\w-]+)/) ||
             t.match(/drive\.google\.com\/[^?]*[?&]id=([\w-]+)/);
-  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : t;
+  if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`;
+  return /^https:\/\//i.test(t) ? t : null;
 }
 
 function platosDesdeCSV(texto) {
@@ -115,7 +120,8 @@ function platosDesdeCSV(texto) {
   for (const fila of filas.slice(1)) {
     const nombre = valor(fila, idx.nombre);
     if (!nombre) continue;
-    const id = valor(fila, idx.id) ||
+    const idCrudo = valor(fila, idx.id);
+    const id = (/^[a-z0-9][a-z0-9-]*$/i.test(idCrudo) ? idCrudo.toLowerCase() : "") ||
       normalizar(nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const foto = convertirFoto(valor(fila, idx.foto));
     const orden = parseFloat(valor(fila, idx.orden).replace(",", "."));
@@ -180,8 +186,9 @@ function restaurar() {
       return;
     }
     for (const item of datos.items || []) {
-      if (porId.has(item.id) && item.cantidad > 0) {
-        pedido.set(item.id, { cantidad: item.cantidad, nota: item.nota || "" });
+      const cantidad = Math.floor(Number(item.cantidad));
+      if (porId.has(item.id) && cantidad > 0) {
+        pedido.set(item.id, { cantidad: Math.min(cantidad, 99), nota: String(item.nota || "").slice(0, 120) });
       }
     }
   } catch (e) { /* pedido corrupto o sin almacenamiento: se empieza de cero */ }
@@ -192,12 +199,12 @@ function controlesPlato(p) {
   if (p.disponible === false) return "";
   const enPedido = pedido.get(p.id);
   if (!enPedido) {
-    return `<button type="button" class="btn-anadir" data-accion="anadir" data-id="${p.id}">Añadir</button>`;
+    return `<button type="button" class="btn-anadir" data-accion="anadir" data-id="${escapar(p.id)}">Añadir</button>`;
   }
   return `<span class="cantidad" role="group" aria-label="Cantidad de ${escapar(p.nombre)}">
-      <button type="button" data-accion="menos" data-id="${p.id}" aria-label="Quitar uno">−</button>
+      <button type="button" data-accion="menos" data-id="${escapar(p.id)}" aria-label="Quitar uno">−</button>
       <output aria-live="polite">${enPedido.cantidad}</output>
-      <button type="button" data-accion="mas" data-id="${p.id}" aria-label="Añadir uno más">+</button>
+      <button type="button" data-accion="mas" data-id="${escapar(p.id)}" aria-label="Añadir uno más">+</button>
     </span>`;
 }
 
@@ -207,21 +214,21 @@ function notaHTML(p) {
   if (!enPedido) return "";
   if (notasAbiertas.has(p.id)) {
     return `<div class="nota-editor">
-      <input class="nota" data-nota="${p.id}" type="text" maxlength="120"
+      <input class="nota" data-nota="${escapar(p.id)}" type="text" maxlength="120"
         placeholder="Nota para cocina: sin cebolla, poco hecho…" value="${escapar(enPedido.nota)}"
         aria-label="Nota para ${escapar(p.nombre)}">
-      <button type="button" class="btn-nota" data-accion="nota-listo" data-id="${p.id}">Listo</button>
+      <button type="button" class="btn-nota" data-accion="nota-listo" data-id="${escapar(p.id)}">Listo</button>
     </div>`;
   }
   if (enPedido.nota) {
     return `<div class="nota-linea">
       <span class="nota-texto">Nota: ${escapar(enPedido.nota)}</span>
-      <button type="button" class="btn-nota" data-accion="nota" data-id="${p.id}">Editar</button>
-      <button type="button" class="btn-nota-borrar" data-accion="nota-borrar" data-id="${p.id}">Borrar</button>
+      <button type="button" class="btn-nota" data-accion="nota" data-id="${escapar(p.id)}">Editar</button>
+      <button type="button" class="btn-nota-borrar" data-accion="nota-borrar" data-id="${escapar(p.id)}">Borrar</button>
     </div>`;
   }
   return `<div class="nota-linea">
-    <button type="button" class="btn-nota" data-accion="nota" data-id="${p.id}">Añadir nota</button>
+    <button type="button" class="btn-nota" data-accion="nota" data-id="${escapar(p.id)}">Añadir nota</button>
   </div>`;
 }
 
@@ -230,7 +237,7 @@ function platoHTML(p) {
   const alergenos = Array.isArray(p.alergenos) && p.alergenos.length
     ? `<p class="alergenos">${p.alergenos_estado === "de_prueba_sin_confirmar_por_cocina" ? "Alérgenos (de prueba)" : "Alérgenos"}: ${p.alergenos.map((a) => escapar(a)).join(", ")}</p>`
     : "";
-  return `<article class="plato" data-plato="${p.id}">
+  return `<article class="plato" data-plato="${escapar(p.id)}">
     <div class="plato-cabecera">
       <h3 class="plato-nombre">${escapar(p.nombre)}</h3>
       <span class="plato-puntos" aria-hidden="true"></span>
@@ -242,7 +249,7 @@ function platoHTML(p) {
     ${p.disponible === false ? `<span class="agotado">Agotado</span>` : ""}
     <div class="plato-controles">
       ${controlesPlato(p)}
-      ${foto ? `<button type="button" class="btn-ver-imagen" data-accion="ver-imagen" data-id="${p.id}">Ver imagen</button>` : ""}
+      ${foto ? `<button type="button" class="btn-ver-imagen" data-accion="ver-imagen" data-id="${escapar(p.id)}">Ver imagen</button>` : ""}
     </div>
     ${notaHTML(p)}
   </article>`;
@@ -319,11 +326,11 @@ function pintarPedido() {
         </div>
         <div class="plato-controles">
           <span class="cantidad" role="group" aria-label="Cantidad de ${escapar(p.nombre)}">
-            <button type="button" data-accion="menos" data-id="${id}" aria-label="Quitar uno">−</button>
+            <button type="button" data-accion="menos" data-id="${escapar(id)}" aria-label="Quitar uno">−</button>
             <output aria-live="polite">${v.cantidad}</output>
-            <button type="button" data-accion="mas" data-id="${id}" aria-label="Añadir uno más">+</button>
+            <button type="button" data-accion="mas" data-id="${escapar(id)}" aria-label="Añadir uno más">+</button>
           </span>
-          <button type="button" class="btn-quitar" data-accion="quitar" data-id="${id}">Quitar</button>
+          <button type="button" class="btn-quitar" data-accion="quitar" data-id="${escapar(id)}">Quitar</button>
         </div>
         ${notaHTML(p)}
       </div>`;

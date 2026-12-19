@@ -29,8 +29,8 @@
       "acompanamiento": null,
       "foto": {
         "estado": "en_la_web",
-        "descripcion": "Ensalada mixta (foto del Facebook del bar, guardada en la propia web)",
-        "url": null
+        "descripcion": "Ensalada mixta (foto del Facebook del bar, recuperada de la página de prueba y alojada en Google Drive)",
+        "url": "https://drive.google.com/file/d/1igk2n9jLDLIkscEzeuCDhQ0it7Y-RJ2F/view?usp=drivesdk"
       },
       "alergenos": [
         "pescado",
@@ -175,8 +175,8 @@
       "acompanamiento": "Ensalada, patatas y huevo",
       "foto": {
         "estado": "en_la_web",
-        "descripcion": "Calamar a la plancha (foto del Facebook del bar, guardada en la propia web)",
-        "url": null
+        "descripcion": "Calamar a la plancha (foto del Facebook del bar, recuperada de la página de prueba y alojada en Google Drive)",
+        "url": "https://drive.google.com/file/d/1sH8grQK78NcpPoUAWcxBq2gPykWkgTm5/view?usp=drivesdk"
       },
       "alergenos": [
         "moluscos"
